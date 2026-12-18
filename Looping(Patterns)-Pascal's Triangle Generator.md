@@ -1,6 +1,6 @@
-# 🔺 Looping (Patterns) – Pascal's Triangle Generator in Python
+# 🔺 Looping(Patterns)-Pascal's Triangle Generator in Python
 
-This project demonstrates a simple Python program to generate **Pascal's Triangle**, where the number of rows is provided by the user.
+This project demonstrates a simple Python program to generate **Pascal’s Triangle**, where the number of rows is provided by the user.
 
 ---
 
@@ -14,53 +14,36 @@ To write a Python program that generates **Pascal's Triangle** using numbers. Th
 
 1. Start the program.
 2. Input the number of rows from the user.
-3. Use a `for` loop to iterate through the number of rows.
+3. Loop from 0 to the number of rows.
 4. For each row:
    - Print appropriate spaces to shape the triangle.
-   - Initialize the first value as `1`.
-   - Calculate the next values using the formula:
-     
-     `C(n, k) = n! / (k! × (n-k)!)`
-5. Print all rows of Pascal's Triangle.
+   - Compute values using the formula:  
+     \[
+     C(n, k) = \frac{n!}{k!(n-k)!}
+     \]
+5. Print all rows of Pascal’s Triangle.
 6. End the program.
 
 ---
 
 ## 🧪 Program
+```
+rows = int(input())
+coef = 1
 
-```python
-n = int(input())
-
-for i in range(n):
-    print(" " * (n - i), end="")
-
-    value = 1
-
-    for j in range(i + 1):
-        print(value, end=" ")
-        value = value * (i - j) // (j + 1)
-
+for i in range(1, rows+1):
+    for space in range(1, rows-i+1):
+        print(" ",end="")
+    for j in range(0, i):
+        if j==0 or i==0:
+            coef = 1
+        else:
+            coef = coef * (i - j)//j
+        print(coef, end = " ")
     print()
 ```
+## Sample Output
+![image](https://github.com/user-attachments/assets/ae823127-7423-4d8d-a4c9-ffe2e7518c47)
 
-## 📤 Sample Output
-
-**Example:**
-
-```text
-Input:
-5
-
-Output:
-     1
-    1 1
-   1 2 1
-  1 3 3 1
- 1 4 6 4 1
-```
-
----
-
-## ✅ Result
-
-Thus, the Python program to generate Pascal's Triangle using looping statements was successfully executed.
+## Result
+Thus,the Python program that generates Pascal's Triangle using numbers. The number of rows is accepted from the user is created successfully.
